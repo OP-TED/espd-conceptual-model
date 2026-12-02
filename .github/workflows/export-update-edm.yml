@@ -5,11 +5,11 @@ on:
     inputs:
       # Free text rather than a main/develop choice, so a release export can
       # pin a tag or SHA, and an exporter change can be run before it is
-      # merged. The default stays main, as before.
+      # merged. The default is develop: it is the branch that has the 5.0.0 exporter and the model-compiler.
       espd_tools_ref:
-        description: 'espd-tools ref to use as the exporter and model compiler (branch, tag or SHA). 5.0.0 exports need develop; the model step needs a ref that contains model-compiler.'
+        description: 'espd-tools ref to use as the exporter and model compiler (branch, tag or SHA). 5.0.0 exports need develop; the model step needs a ref that contains model-compiler (main does not).'
         required: true
-        default: 'main'
+        default: 'develop'
         type: string
       edm_branch:
         description: 'ESPD-EDM branch to publish to, as a plain branch name (for example release/5.0.0, not refs/heads/...). Leave empty to use the branch this workflow runs from (created in ESPD-EDM if it does not exist). When given, the branch must already exist. Nothing is pushed to main.'
